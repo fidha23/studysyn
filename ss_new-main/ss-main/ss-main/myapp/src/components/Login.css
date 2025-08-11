@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+.login-container {
+    height: 100vh;
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.login-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333333;
+    text-align: center;
+}
+
+.input-field {
+    width: 100%;
+}
+
+.input-field .MuiInputBase-root {
+    background: #fafafa;
+    border-radius: 4px;
+}
+
+.input-field .MuiInputLabel-root {
+    color: #555555;
+    font-family: 'Inter', sans-serif;
+}
+
+.input-field .MuiOutlinedInput-notchedOutline {
+    border-color: #cccccc;
+    transition: border-color 0.3s;
+}
+
+.input-field:hover .MuiOutlinedInput-notchedOutline {
+    border-color: #999999;
+}
+
+.input-field.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #4caf50;
+}
+
+.login-button {
+    background-color: #4caf50 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 0.75rem;
+    border-radius: 4px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.login-button:hover {
+    background-color: #43a047 !important;
+    transform: translateY(-2px);
+}

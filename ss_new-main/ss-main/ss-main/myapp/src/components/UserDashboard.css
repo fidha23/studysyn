@@ -1,0 +1,247 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap");
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #f8e0f4, #e0c3fc);
+  background-size: 400% 400%;
+  animation: gradientBG 20s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.dashboard-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  background: rgba(183, 131, 144, 0.8);
+  color: white;
+  width: 200px;
+  padding: 2rem 1rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h2 {
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar nav li {
+  margin: 1rem 0;
+}
+
+.sidebar nav a,
+.sidebar nav button {
+  color: white;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Bottom logout section */
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 2rem;
+}
+
+.logout-btn {
+  background: #ffb6b6;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #5c374c;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #ff9e9e;
+}
+
+/* Main Content */
+.dashboard-main {
+  flex: 1;
+  padding: 2rem;
+}
+
+.dashboard-header h1 {
+  color: #5c374c;
+  margin-bottom: 2rem;
+}
+
+/* Grid layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-areas:
+    "calendar tasks"
+    "timer progress"
+    "quote quote"
+    "month month";
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+/* Glassmorphism card style */
+.card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #333;
+}
+
+/* Assign cards to areas */
+.timetable-card { grid-area: calendar; }
+.tasks-card     { grid-area: tasks; }
+.timer-card     { grid-area: timer; }
+.progress-card  { grid-area: progress; }
+.quote-card     { grid-area: quote; }
+.month-calendar-card { grid-area: month; }
+
+/* Buttons */
+.day-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.day-buttons button {
+  flex: 1;
+  background: rgba(255,255,255,0.3);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 6px;
+  color: #333;
+}
+.day-buttons button.active {
+  background: #b78390;
+  color: white;
+}
+
+/* Timetable grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+.calendar-cell {
+  background: rgba(255,255,255,0.3);
+  border-radius: 8px;
+  padding: 0.75rem;
+  text-align: center;
+}
+.period-label {
+  font-weight: 600;
+  display: block;
+}
+
+/* Tasks */
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+.task-card {
+  background: rgba(255,255,255,0.3);
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.task-card.overdue {
+  background: rgba(255, 153, 153, 0.4);
+}
+.task-title {
+  font-weight: 600;
+}
+.task-date {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Timer */
+.timer-display {
+  font-size: 2.2rem;
+  text-align: center;
+  margin: 1rem 0;
+}
+.timer-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.progress-bar {
+  background: #e5c9d1;
+  height: 8px;
+  border-radius: 6px;
+  margin: 0.75rem 0;
+}
+.progress-fill {
+  background: #b78390;
+  height: 8px;
+  border-radius: 6px;
+  transition: width 0.3s;
+}
+
+/* Quote */
+blockquote {
+  font-style: italic;
+  color: #333;
+  margin: 0;
+}
+
+/* Monthly calendar */
+.month-calendar-card {
+  text-align: center;
+}
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.day-cell {
+  background: rgba(255,255,255,0.3);
+  border-radius: 6px;
+  padding: 0.5rem 0;
+  font-weight: 500;
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+  .dashboard-grid {
+    grid-template-areas:
+      "calendar"
+      "tasks"
+      "timer"
+      "progress"
+      "quote"
+      "month";
+    grid-template-columns: 1fr;
+  }
+}
